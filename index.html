@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — GridGrab</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --border: #e4e7ec;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --surface: #121215;
+        --border: #232329;
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --accent: #3b82f6;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 48px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-weight: 650;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      margin: 26px 0 10px;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    p strong, li strong, .summary strong {
+      color: var(--text);
+    }
+    ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1.2" fill="currentColor" />
+          <rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1.2" fill="currentColor" opacity="0.55" />
+          <rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1.2" fill="currentColor" opacity="0.55" />
+          <rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1.2" fill="currentColor" />
+        </svg>
+      </span>
+      <span>GridGrab</span>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 25, 2026</p>
+
+    <div class="summary">
+      GridGrab processes webpage content locally inside your browser. <strong>No data is sent to our servers, there is no analytics or external processing, and all extracted data stays on your device.</strong>
+    </div>
+
+    <h2>1. Local Data Handling</h2>
+    <ul>
+      <li><strong>Webpage Content:</strong> When you open the GridGrab Side Panel and inspect a webpage, GridGrab reads the active page's DOM locally in your browser to detect tables, product grids, lists, links, or visible contact addresses. Extracted data is never transmitted to us or any third party.</li>
+      <li><strong>Local Browser Storage:</strong> GridGrab uses Chrome's built-in storage APIs strictly on your device:
+        <code>chrome.storage.local</code> saves your Light/Dark theme preference and any Price Watchlists you explicitly create;
+        <code>chrome.storage.session</code> temporarily holds your extracted table rows per browser tab so switching tabs does not lose your current work. Per-tab session data is cleared automatically when that tab is closed or when your browser session ends.
+      </li>
+      <li><strong>Exports:</strong> Files exported as CSV or JSON are generated locally as browser blobs and saved directly to your device via <code>chrome.downloads</code>.</li>
+    </ul>
+
+    <h2>2. External Network Activity</h2>
+    <p>GridGrab performs <strong>no analytics, no telemetry, and no external server processing</strong>. The Extension does not include third-party tracking SDKs or send user data over the network.</p>
+
+    <h2>3. Browser Permissions Used</h2>
+    <ul>
+      <li><code>activeTab</code> &amp; <code>scripting</code>: Injects the local parser into the webpage you inspect from the Side Panel.</li>
+      <li><code>host_permissions</code> (<code>http://*/*</code>, <code>https://*/*</code>): Allows the persistent Side Panel to auto-detect tables on standard websites as you inspect or paginate across pages.</li>
+      <li><code>sidePanel</code>: Displays GridGrab alongside your active webpage.</li>
+      <li><code>storage</code>: Stores your theme preference, local Price Watchlists, and temporary per-tab session state locally on your device.</li>
+      <li><code>downloads</code>: Saves locally generated CSV and JSON exports to your computer.</li>
+    </ul>
+
+    <h2>4. Data Deletion</h2>
+    <p>You can delete any saved Price Watchlist directly inside the Price Watch tab, or remove all locally stored extension data at any time by uninstalling GridGrab from Chrome.</p>
+
+    <h2>5. Contact</h2>
+    <p>For privacy questions or support, contact <a href="mailto:gridgrab@proton.me">gridgrab@proton.me</a>.</p>
+
+    <footer>GridGrab — Instant Web &amp; Table Scraper</footer>
+  </main>
+</body>
+</html>
